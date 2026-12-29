@@ -55,6 +55,7 @@ video{width:100%;border-radius:12px;margin:8px 0;background:#000}
 .rc{border:1px solid var(--fline);border-radius:12px;padding:10px 6px;text-align:center;font:600 15px var(--sans);letter-spacing:.05em;color:var(--head);background:var(--field);-webkit-user-select:all;user-select:all}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .ok{color:var(--ok)}
+ol{margin:6px 0 0;padding-left:22px}li{margin:4px 0}
 </style></head><body><main>
 <header><div class="mark">E</div><div><div class="brand">Essynce Authenticator</div><small>Secure sign-in codes for your Essynce account</small></div></header>
 
@@ -100,10 +101,11 @@ video{width:100%;border-radius:12px;margin:8px 0;background:#000}
 
 <section id="app" class="hide"><div id="appmain">
 <div id="install" class="card hide"><div class="name">Install this app</div>
-<p class="note">Add it to your home screen so it opens like any other app and your phone keeps your codes. Some phones clear a website's saved data after a week of not using it, unless the app is installed.</p>
+<p class="note">Install it so it opens like any other app and your phone keeps your codes. Phones can clear a website's saved data after a week unless it is installed.</p>
 <button id="instBtn" class="p hide">Install app</button>
-<p id="instHow" class="note">On iPhone: tap the Share button, then Add to Home Screen. On Android: open the browser menu, then choose Install app or Add to Home screen.</p>
-<button id="instNo" class="l">Not now</button></div>
+<div id="instIos" class="note hide"><b>On iPhone or iPad (Safari)</b><ol><li>Tap the Share button, the square with an arrow pointing up.</li><li>Scroll down and tap Add to Home Screen.</li><li>Keep Open as Web App switched on.</li><li>Tap Add.</li></ol></div>
+<div id="instAnd" class="note hide"><b>On Android (Chrome)</b><ol><li>Tap the three-dot menu.</li><li>Tap Install app, or Add to Home screen.</li><li>Tap Install.</li></ol></div>
+<button id="instNo" class="l">Remind me later</button></div>
 <div id="pending" class="card hide"><div class="name">An account is ready to add</div><div id="pname" class="pname"></div>
 <p class="note">Only add this if you just started setup in Essynce Teams.</p>
 <button id="pyes" class="p">Add to authenticator</button><button id="pno" class="w">Not now</button></div>
@@ -172,12 +174,14 @@ function backedCount(){try{const o=JSON.parse(localStorage.getItem(BK)||'{}');re
 function markBackup(){try{localStorage.setItem(BK,JSON.stringify({n:accounts.length,t:Date.now()}))}catch(e){}remind()}
 function remind(){$('bkremind').classList.toggle('hide',!(pass&&accounts.length&&backedCount()!==accounts.length))}
 function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
-function showInstall(){let gone=false;try{gone=localStorage.getItem(INST)==='1'}catch(e){}
-const on=!!pass&&!standalone()&&!gone;$('install').classList.toggle('hide',!on);$('instBtn').classList.toggle('hide',!installEv);$('instHow').classList.toggle('hide',!!installEv)}
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/.test(navigator.userAgent);
+function showInstall(){let t=0;try{t=+localStorage.getItem(INST)||0}catch(e){}
+const gone=t>0&&Date.now()-t<6048e5;
+const on=!!pass&&!standalone()&&!gone&&(!!installEv||isIOS||isAnd);$('install').classList.toggle('hide',!on);$('instBtn').classList.toggle('hide',!installEv);$('instIos').classList.toggle('hide',!!installEv||!isIOS);$('instAnd').classList.toggle('hide',!!installEv||!isAnd)}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;showInstall()});
 window.addEventListener('appinstalled',()=>{installEv=null;showInstall()});
 $('instBtn').onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;showInstall()};
-$('instNo').onclick=()=>{try{localStorage.setItem(INST,'1')}catch(e){}showInstall()};
+$('instNo').onclick=()=>{try{localStorage.setItem(INST,String(Date.now()))}catch(e){}showInstall()};
 function keepStorage(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
 function b32(s){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits='',out=[];
 for(const c of s)bits+=A.indexOf(c).toString(2).padStart(5,'0');
