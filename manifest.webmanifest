@@ -1,7 +1,7 @@
 {
- "name": "Essynce Teams Authenticator",
- "short_name": "Teams Auth",
- "description": "Secure sign-in codes for your Essynce Teams account",
+ "name": "Essynce Authenticator",
+ "short_name": "Essynce Auth",
+ "description": "Secure sign-in codes for your Essynce account",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
