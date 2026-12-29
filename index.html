@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9edf8">
+<meta name="theme-color" content="#F6F4EF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Essynce Auth">
@@ -11,47 +11,94 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--ink:#2d465a;--mute:#4f647a;--line:#ffffffb0;--surf:rgba(255,255,255,.66);--acc:#4d698b;--warn:#b86e00;--bad:#b4443a;--v1:rgba(247,249,252,.94);--v2:rgba(233,232,249,.82);--v3:rgba(222,231,244,.5)}
-@media(prefers-color-scheme:dark){:root{--ink:#e6eef6;--mute:#a9bbcc;--line:#ffffff26;--surf:rgba(24,38,54,.66);--acc:#8fb0d6;--warn:#f0b04a;--bad:#ff8a7d;--v1:rgba(16,26,38,.94);--v2:rgba(26,34,56,.84);--v3:rgba(20,32,46,.6)}}
+:root{--bg:#F6F4EF;--txt:#232B36;--head:#002147;--emph:#A8602A;--mute:#5D6878;--card:rgba(255,255,255,.78);--rim:rgba(255,255,255,.9);--field:#fff;--fline:#CBD2DC;--link:#1D3F9E;--bad:#B4443A;--ok:#1F6B45;--shadow:0 30px 80px -30px rgba(60,80,110,.33);--cop:#C58A58;--sans:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1226;--txt:#DBE4F2;--head:#fff;--emph:#D9A073;--mute:#A9B8CF;--card:rgba(0,33,71,.7);--rim:rgba(255,255,255,.3);--field:rgba(255,255,255,.08);--fline:rgba(255,255,255,.3);--link:#D9A073;--bad:#FF8A7D;--ok:#7CD1A0;--shadow:0 30px 80px -30px rgba(0,0,0,.6)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#e3ecf5;overscroll-behavior-y:contain;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--v1) 0%,var(--v2) 40%,var(--v3) 100%),url("https://images.pexels.com/photos/17839895/pexels-photo-17839895.jpeg?auto=compress&cs=tinysrgb&w=1400&q=85") center bottom/cover no-repeat,#e3ecf5}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--sans);color:var(--txt);background:radial-gradient(900px 480px at 50% -10%,rgba(29,63,158,.09),transparent),var(--bg);overscroll-behavior-y:contain;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 main{max-width:440px;margin:0 auto}
-header{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
-.mark{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#d7e4f6,#8197b4);color:#fff;font:600 22px Georgia,serif}
-h1{font-size:21px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:0}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#002147;color:#fff;box-shadow:0 0 0 2px var(--cop);font:400 22px var(--serif)}
+.brand{font:400 20px var(--serif);letter-spacing:-.01em;color:var(--head);line-height:1.2}
 header small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 14px 44px rgba(61,96,125,.14)}
+.card{background:var(--card);border:1px solid var(--rim);border-top:2px solid var(--cop);border-radius:12px;padding:20px;margin:12px 0;backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);box-shadow:var(--shadow)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--emph);margin:0 0 8px}
+h2{font:400 28px/1.15 var(--serif);letter-spacing:-.01em;color:var(--head);margin:0 0 10px}
+h2 em{font-style:italic;color:var(--emph)}
+label.l{display:block;font-size:13px;font-weight:600;margin:14px 0 2px}
 .name{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-.code{display:block;width:100%;text-align:left;font:500 clamp(30px,10vw,40px) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.08em;margin:6px 0 10px;cursor:pointer;background:none;border:0;color:var(--ink);padding:6px 0;min-height:52px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.code{display:block;width:100%;text-align:left;font:600 clamp(30px,10vw,40px) var(--sans);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.08em;margin:6px 0 10px;cursor:pointer;background:none;border:0;border-radius:12px;color:var(--head);padding:6px 0;min-height:52px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .code.crit{color:var(--bad)}
-.bar{height:4px;border-radius:2px;background:rgba(120,140,165,.28);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}.bar i.crit{background:var(--bad)}
+.bar{height:4px;border-radius:2px;background:rgba(93,104,120,.25);overflow:hidden}.bar i{display:block;height:100%;background:var(--cop);transition:width 1s linear}.bar i.crit{background:var(--bad)}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--mute)}
-input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:12px;margin:5px 0}
-button{font:inherit;font-size:15px;min-height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:10px 16px;cursor:pointer;touch-action:manipulation}
-button:active{opacity:.75}
-button.p{background:var(--acc);color:#fff;border-color:transparent;width:100%;margin:6px 0}
-button.l{border:0;background:none;color:var(--mute);min-height:44px;padding:4px 10px;font-size:13px}
-summary{cursor:pointer;font-size:15px;min-height:44px;display:flex;align-items:center}
-video{width:100%;border-radius:16px;margin:8px 0;background:#000}
-.hide{display:none!important}.err{color:var(--bad);font-size:13px;min-height:18px}.note{color:var(--mute);font-size:13px;line-height:1.6}
+.fw{position:relative}.fw input{padding-right:70px}
+.eye{position:absolute;right:4px;top:5px;min-height:40px;border:0;background:none;color:var(--link);font-size:13px;font-weight:600;padding:4px 12px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:var(--field);border:1px solid var(--fline);border-radius:12px;padding:12px;margin:5px 0}
+input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+input[type=checkbox]{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:#002147}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;font-size:14px;line-height:1.45;cursor:pointer}
+button{font:inherit;font-size:15px;font-weight:600;min-height:46px;border-radius:12px;border:1px solid rgba(197,138,88,.6);background:var(--field);color:var(--head);padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.8}
+button.p{background:linear-gradient(180deg,#BD7D4D,#C58A58);color:#002147;border-color:transparent;width:100%;margin:8px 0 4px}
+button.p:disabled{opacity:.4;cursor:not-allowed}
+button.w{width:100%;margin:6px 0}
+button.l{border:0;background:none;color:var(--link);min-height:44px;padding:4px 10px;font-size:13px}
+button.d{border-color:var(--bad);color:var(--bad);width:100%;margin:8px 0}
+summary{cursor:pointer;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--head)}
+video{width:100%;border-radius:12px;margin:8px 0;background:#000}
+.hide{display:none!important}.err{color:var(--bad);font-size:13px;min-height:18px}.note{color:var(--mute);font-size:14px;line-height:1.55;margin:8px 0}
 .empty{text-align:center;color:var(--mute);font-size:14px;padding:26px 8px}
 .pname{font-size:17px;margin:8px 0 6px;overflow-wrap:anywhere}
-.credit{margin-top:22px;text-align:center;font-size:10px;color:var(--mute)}.credit a{color:inherit}
+.sug{border:1px solid var(--cop);border-radius:12px;padding:12px;margin:10px 0;background:rgba(197,138,88,.1)}
+.sug b{display:block;font:600 18px var(--sans);letter-spacing:.06em;color:var(--head);overflow-wrap:anywhere;margin:4px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.rc{border:1px solid var(--fline);border-radius:12px;padding:10px 6px;text-align:center;font:600 15px var(--sans);letter-spacing:.05em;color:var(--head);background:var(--field);-webkit-user-select:all;user-select:all}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ok{color:var(--ok)}
 </style></head><body><main>
-<header><div class="mark">E</div><div><h1>Essynce Authenticator</h1><small>Secure sign-in codes for your Essynce account</small></div></header>
+<header><div class="mark">E</div><div><div class="brand">Essynce Authenticator</div><small>Secure sign-in codes for your Essynce account</small></div></header>
 
 <section id="lock" class="card">
+<p class="eyebrow" id="eyebrow">Private vault</p>
+<h2 id="lockh"></h2>
 <p id="lockmsg" class="note"></p>
-<input id="pass" type="password" placeholder="Passphrase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-<input id="pass2" type="password" placeholder="Confirm passphrase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" class="hide">
-<button id="unlock" class="p">Unlock</button>
+<form id="lockform" autocomplete="on">
+<input class="sr" type="text" name="username" autocomplete="username" value="Essynce Authenticator vault" tabindex="-1" aria-hidden="true">
+<label class="l" for="pass" id="passlbl">Vault phrase</label>
+<div class="fw"><input id="pass" name="password" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="eye" data-eye="pass">Show</button></div>
+<button type="button" id="sug" class="w">Suggest a strong one for me</button>
+<div id="sugbox" class="sug hide"><div class="note" style="margin:0">Your suggested vault phrase</div><b id="sugtxt"></b><button type="button" id="sugcopy">Copy</button><p class="note">Save it now in your password manager (on iPhone, the Passwords app) or write it down. We can't recover it for you.</p></div>
+<div id="p2wrap"><label class="l" for="pass2">Confirm vault phrase</label><input id="pass2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
+<label class="chk" id="savedwrap"><input type="checkbox" id="saved"><span>I've saved my vault phrase somewhere safe.</span></label>
+<button id="unlock" class="p" type="submit">Create vault</button>
 <div id="lockerr" class="err" role="alert"></div>
-<p class="note">Your keys are encrypted with your passphrase and stay only in this browser. Nothing is sent to any server.</p>
+</form>
+<p class="note" id="lockfoot">Your codes stay on this device, locked with your vault phrase. Nothing is sent to any server.</p>
+<details id="lrest"><summary>Restore from an encrypted backup</summary>
+<p class="note">Paste your backup and the phrase it was made with, then create your vault above.</p>
+<textarea id="rbk" rows="3" placeholder="Backup text" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<input id="rpass" type="password" placeholder="Phrase used for that backup" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></details>
+<details id="forgot" class="hide"><summary>Forgot your vault phrase?</summary>
+<p class="note">Type one of your 8 recovery codes in the box above instead. You'll then choose a new phrase.</p>
+<p class="note">No codes? A phrase can't be reset, because it never leaves this device. You can erase this vault and add your accounts again from Essynce Teams, or restore an encrypted backup.</p>
+<button id="erase" class="d" type="button">Erase this vault and start over</button></details>
 </section>
 
-<section id="app" class="hide">
+<section id="reset" class="card hide">
+<p class="eyebrow">Recovery code accepted</p>
+<h2>Choose a <em>new phrase</em></h2>
+<p class="note">That recovery code is now used up. Set a new vault phrase to finish.</p>
+<label class="l" for="rp1">New vault phrase</label>
+<div class="fw"><input id="rp1" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" data-eye="rp1">Show</button></div>
+<button type="button" id="rsug" class="w">Suggest a strong one for me</button>
+<div id="rsugbox" class="sug hide"><b id="rsugtxt"></b><button type="button" id="rsugcopy">Copy</button><p class="note">Save it now in your password manager or write it down.</p></div>
+<label class="l" for="rp2">Confirm new vault phrase</label>
+<input id="rp2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+<button id="rsave" class="p">Save new phrase</button>
+<div id="rerr" class="err" role="alert"></div>
+</section>
+
+<section id="app" class="hide"><div id="appmain">
 <div id="install" class="card hide"><div class="name">Install this app</div>
 <p class="note">Add it to your home screen so it opens like any other app and your phone keeps your codes. Some phones clear a website's saved data after a week of not using it, unless the app is installed.</p>
 <button id="instBtn" class="p hide">Install app</button>
@@ -59,16 +106,25 @@ video{width:100%;border-radius:16px;margin:8px 0;background:#000}
 <button id="instNo" class="l">Not now</button></div>
 <div id="pending" class="card hide"><div class="name">An account is ready to add</div><div id="pname" class="pname"></div>
 <p class="note">Only add this if you just started setup in Essynce Teams.</p>
-<button id="pyes" class="p">Add to authenticator</button><button id="pno">Not now</button></div>
+<button id="pyes" class="p">Add to authenticator</button><button id="pno" class="w">Not now</button></div>
 <div id="bkremind" class="card hide"><div class="name">Protect your codes</div>
-<p class="note">If you lose this device or forget your passphrase, your codes cannot be recovered. Save an encrypted backup now and keep it somewhere safe.</p>
+<p class="note">If you lose this device, your codes cannot be recovered. Save an encrypted backup now and keep it somewhere safe.</p>
 <button id="bkNow" class="p">Create backup now</button></div>
 <div id="list"></div>
+<details class="card" id="rcbox"><summary>Recovery codes</summary>
+<p id="rcstat" class="note"></p>
+<p class="note">Each code works once. If you forget your vault phrase, type a code in its place to get back in. Keep them away from this device.</p>
+<button id="rcMake" class="p">Create 8 recovery codes</button>
+<div id="rcshow" class="hide"><div id="rcgrid" class="grid"></div>
+<p class="note"><b>Shown only once.</b> Copy or download them now.</p>
+<button id="rcCopy" class="w">Copy codes</button><button id="rcDl" class="w">Download codes</button>
+<label class="chk"><input type="checkbox" id="rcsaved"><span>I've saved my recovery codes somewhere safe.</span></label>
+<button id="rcDone" class="p" disabled>Done</button></div></details>
 <details class="card" id="addbox"><summary>Add account</summary>
 <button id="scan" class="p">Scan QR code</button>
 <video id="cam" class="hide" playsinline muted></video>
-<button id="stopScan" class="hide">Stop camera</button>
-<button id="pick">Choose QR image</button>
+<button id="stopScan" class="hide w">Stop camera</button>
+<button id="pick" class="w">Choose QR image</button>
 <input id="qrfile" type="file" accept="image/*" class="hide">
 <p id="noscan" class="note hide">QR scanning is not available in this browser. Paste the setup link or enter the setup key below.</p>
 <p class="note">No QR code? Paste the setup link or enter the setup key below.</p>
@@ -76,25 +132,27 @@ video{width:100%;border-radius:16px;margin:8px 0;background:#000}
 <button id="addUri" class="p">Add from setup link</button>
 <input id="mname" placeholder="Name (for manual key)" autocomplete="off" autocorrect="off">
 <input id="mkey" placeholder="Setup key" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
-<button id="addManual">Add with key</button></details>
+<button id="addManual" class="w">Add with key</button></details>
 <details class="card" id="bkbox"><summary>Backup and restore</summary>
-<button id="exp">Create encrypted backup</button>
+<button id="exp" class="w">Create encrypted backup</button>
 <textarea id="bk" rows="3" placeholder="Backup text appears here, or paste one to restore" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-<button id="bkDl">Download backup file</button>
-<button id="bkCopy">Copy backup text</button>
-<button id="imp">Restore from backup</button>
-<p class="note">A backup is protected by the passphrase used when it was made. Keep the backup and the passphrase in different places.</p></details>
+<button id="bkDl" class="w">Download backup file</button>
+<button id="bkCopy" class="w">Copy backup text</button>
+<button id="imp" class="w">Restore from backup</button>
+<p class="note">A backup is protected by the vault phrase used when it was made. Keep the backup and the phrase in different places.</p></details>
 <div class="row"><span id="msg" role="status" aria-live="polite"></span><button id="lockNow" class="l">Lock now</button></div>
-</section>
-<p class="credit">Background photo: <a href="https://www.pexels.com/photo/17839895/" target="_blank" rel="noopener noreferrer">Pexels</a> (Pexels License)</p>
+</div></section>
 
 <script>
-const enc=new TextEncoder(),dec=new TextDecoder(),KEY='ish-auth-vault-v1',BK='ish-auth-backup-v1',INST='ish-auth-install-v1';
-let pass=null,accounts=[],idle=null,stream=null,scanTimer=null,pendingAcc=null,jsqrP=null,hiddenAt=0,installEv=null;
+const enc=new TextEncoder(),dec=new TextDecoder(),KEY='ish-auth-vault-v1',BK='ish-auth-backup-v1',INST='ish-auth-install-v1',ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+let pass=null,accounts=[],idle=null,stream=null,scanTimer=null,pendingAcc=null,jsqrP=null,hiddenAt=0,installEv=null,V=null,DK=null,usedIdx=-1,shown=null,rcAuto=false;
 const $=id=>document.getElementById(id);
 const canQR='BarcodeDetector' in window;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function rnd(n){let o='';const lim=256-(256%ALPHA.length);while(o.length<n){for(const x of crypto.getRandomValues(new Uint8Array(n*2))){if(x<lim&&o.length<n)o+=ALPHA[x%ALPHA.length]}}return o}
+const grp=s=>s.match(/.{1,4}/g).join('-');
+const newPhrase=()=>grp(rnd(20)),newCode=()=>grp(rnd(12)),normCode=s=>s.toUpperCase().replace(/[\s-]/g,'');
 async function deriveKey(p,salt){const m=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);
 return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
 async function seal(p,obj){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
@@ -102,7 +160,14 @@ const k=await deriveKey(p,salt);const ct=await crypto.subtle.encrypt({name:'AES-
 return JSON.stringify({v:1,s:b64(salt),i:b64(iv),c:b64(ct)});}
 async function open(p,txt){const o=JSON.parse(txt);const k=await deriveKey(p,unb64(o.s));
 const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.i)},k,unb64(o.c));return JSON.parse(dec.decode(pt));}
-const save=async()=>localStorage.setItem(KEY,await seal(pass,accounts));
+async function wrap(secret,raw){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));const k=await deriveKey(secret,s);
+return{s:b64(s),i:b64(i),c:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:i},k,raw))}}
+async function unwrap(secret,w){const k=await deriveKey(secret,unb64(w.s));return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(w.i)},k,unb64(w.c)))}
+const dkKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function save(){const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await dkKey(DK),enc.encode(JSON.stringify(accounts)));
+V.d={i:b64(iv),c:b64(c)};localStorage.setItem(KEY,JSON.stringify(V))}
+async function openData(raw){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(V.d.i)},await dkKey(raw),unb64(V.d.c));return JSON.parse(dec.decode(pt))}
+async function newVault(p,list){V={v:2,d:null,w:[]};DK=crypto.getRandomValues(new Uint8Array(32));accounts=list;V.w.push(Object.assign({t:'p'},await wrap(p,DK)));await save()}
 function backedCount(){try{const o=JSON.parse(localStorage.getItem(BK)||'{}');return typeof o.n==='number'?o.n:-1}catch(e){return -1}}
 function markBackup(){try{localStorage.setItem(BK,JSON.stringify({n:accounts.length,t:Date.now()}))}catch(e){}remind()}
 function remind(){$('bkremind').classList.toggle('hide',!(pass&&accounts.length&&backedCount()!==accounts.length))}
@@ -135,17 +200,68 @@ function touch(){clearTimeout(idle);idle=setTimeout(lockNow,300000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now()}else{if(pass&&hiddenAt&&Date.now()-hiddenAt>60000)lockNow();else if(pass)tick();hiddenAt=0}});
 window.addEventListener('pageshow',()=>{if(pass)tick()});
 function stopScan(){clearInterval(scanTimer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$('cam');v.srcObject=null;v.classList.add('hide');$('stopScan').classList.add('hide')}
-function lockNow(){stopScan();pendingAcc=null;pass=null;accounts=[];$('app').classList.add('hide');$('pending').classList.add('hide');$('bkremind').classList.add('hide');$('install').classList.add('hide');$('lock').classList.remove('hide');['pass','pass2','bk'].forEach(i=>$(i).value='');$('list').replaceChildren();init();}
-function init(){const has=!!localStorage.getItem(KEY);$('pass2').classList.toggle('hide',has);
-$('lockmsg').textContent=(has?'Enter your passphrase to unlock.':'Create a passphrase of at least 16 characters to protect your codes. If you forget it, it cannot be recovered.')+(pendingAcc?' An account from Essynce Teams is waiting to be added.':'');
-$('unlock').textContent=has?'Unlock':'Create vault';
+function lockNow(){stopScan();pendingAcc=null;pass=null;accounts=[];V=null;DK=null;usedIdx=-1;shown=null;rcAuto=false;
+['app','pending','bkremind','install','reset','rcshow'].forEach(i=>$(i).classList.add('hide'));$('appmain').classList.remove('hide');$('lock').classList.remove('hide');
+['pass','pass2','bk','rbk','rpass','rp1','rp2'].forEach(i=>$(i).value='');['pass','rp1'].forEach(i=>{$(i).type='password'});document.querySelectorAll('.eye').forEach(b=>b.textContent='Show');
+$('sugbox').classList.add('hide');$('rsugbox').classList.add('hide');$('saved').checked=false;$('list').replaceChildren();init();}
+function init(){const has=!!localStorage.getItem(KEY);
+$('p2wrap').classList.toggle('hide',has);$('sug').classList.toggle('hide',has);$('savedwrap').classList.toggle('hide',has);$('lrest').classList.toggle('hide',has);$('forgot').classList.toggle('hide',!has);
+$('passlbl').textContent=has?'Vault phrase or recovery code':'Vault phrase';
+$('pass').autocomplete=has?'current-password':'new-password';
+$('lockh').innerHTML=has?'Welcome <em>back</em>':'Create your <em>vault phrase</em>';
+$('lockmsg').textContent=has?'Enter your vault phrase to unlock your codes.':'Choose a phrase of at least 16 characters, or let us suggest one. It locks your codes on this device, and it cannot be reset.';
+$('lockmsg').textContent+=pendingAcc?' An account from Essynce Teams is waiting to be added.':'';
+$('unlock').textContent=has?'Unlock':'Create vault';$('unlock').disabled=!has&&!$('saved').checked;
 if(!canQR){$('scan').classList.add('hide');$('pick').classList.add('hide');$('noscan').classList.remove('hide')}}
-$('unlock').onclick=async()=>{$('lockerr').textContent='';const p=$('pass').value;if(!p)return;const v=localStorage.getItem(KEY);
-try{if(v){accounts=await open(p,v)}else{if(p.length<16){$('lockerr').textContent='Use at least 16 characters.';return}
-if(p!==$('pass2').value){$('lockerr').textContent='Passphrases do not match.';return}accounts=[];}
-pass=p;if(!v)await save();keepStorage();$('lock').classList.add('hide');$('app').classList.remove('hide');touch();render();showPending();showInstall();}
-catch(e){$('lockerr').textContent='Wrong passphrase.'}};
-['pass','pass2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()}));
+$('saved').onchange=()=>{$('unlock').disabled=!$('saved').checked};
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'});
+function suggest(a,b,box,txt){const p=newPhrase();$(a).value=p;$(b).value=p;$(a).type='text';$(txt).textContent=p;$(box).classList.remove('hide');
+const e=document.querySelector('[data-eye="'+a+'"]');if(e)e.textContent='Hide'}
+async function copyText(t,ok){try{await navigator.clipboard.writeText(t);return ok}catch(e){return 'Copy unavailable. Select the text and copy it yourself.'}}
+$('sug').onclick=()=>{suggest('pass','pass2','sugbox','sugtxt');$('p2wrap').classList.add('hide')};
+$('sugcopy').onclick=async()=>{$('lockerr').textContent=await copyText($('sugtxt').textContent,'');$('sugcopy').textContent='Copied'};
+$('rsug').onclick=()=>suggest('rp1','rp2','rsugbox','rsugtxt');
+$('rsugcopy').onclick=async()=>{await copyText($('rsugtxt').textContent,'');$('rsugcopy').textContent='Copied'};
+function enter(){$('lock').classList.add('hide');$('reset').classList.add('hide');$('app').classList.remove('hide');$('appmain').classList.remove('hide');keepStorage();touch();render();showPending();showInstall()}
+async function doUnlock(){const err=$('lockerr');err.textContent='';const p=$('pass').value;if(!p)return;const raw0=localStorage.getItem(KEY);
+const btn=$('unlock');btn.disabled=true;
+try{
+if(raw0){const o=JSON.parse(raw0);
+if(o.v!==2){let list;try{list=await open(p,raw0)}catch(e){err.textContent='That vault phrase is not right.';return}
+pass=p;await newVault(p,list);enter();return}
+V=o;let raw=null;usedIdx=-1;
+try{raw=await unwrap(p,V.w.find(x=>x.t==='p'))}catch(e){const c=normCode(p);
+if(/^[A-Z2-9]{12}$/.test(c)){for(let j=0;j<V.w.length;j++){if(V.w[j].t!=='r')continue;try{raw=await unwrap(c,V.w[j]);usedIdx=j;break}catch(e2){}}}}
+if(!raw){V=null;err.textContent='That is not the right vault phrase or recovery code.';return}
+DK=raw;accounts=await openData(raw);pass=p;
+if(usedIdx>=0){$('lock').classList.add('hide');$('app').classList.remove('hide');$('appmain').classList.add('hide');$('reset').classList.remove('hide');touch();return}
+enter();return}
+if(p.length<16){err.textContent='Use at least 16 characters, or tap Suggest a strong one for me.';return}
+if(p!==$('pass2').value){err.textContent='The two phrases do not match.';return}
+let list=[];const rt=$('rbk').value.trim();
+if(rt){try{list=await open($('rpass').value,rt)}catch(e){err.textContent='Could not read that backup. Check its phrase and text.';return}}
+pass=p;await newVault(p,list);enter();
+}catch(e){err.textContent='Something went wrong. Please try again.'}finally{btn.disabled=!localStorage.getItem(KEY)&&!$('saved').checked}}
+$('lockform').addEventListener('submit',e=>{e.preventDefault();doUnlock()});
+$('erase').onclick=()=>{if(!confirm('Erase this vault from this device? The accounts saved here will be removed. You can add them again from Essynce Teams, or restore an encrypted backup.'))return;
+try{localStorage.removeItem(KEY);localStorage.removeItem(BK)}catch(e){}$('pass').value='';init();$('lockerr').textContent='Vault erased. Create a new one below.'};
+$('rsave').onclick=async()=>{const e=$('rerr');e.textContent='';const a=$('rp1').value;if(a.length<16){e.textContent='Use at least 16 characters, or tap Suggest a strong one for me.';return}
+if(a!==$('rp2').value){e.textContent='The two phrases do not match.';return}
+try{const keep=V.w.filter((x,j)=>x.t==='r'&&j!==usedIdx);V.w=[Object.assign({t:'p'},await wrap(a,DK))].concat(keep);pass=a;usedIdx=-1;await save();
+['rp1','rp2'].forEach(i=>{$(i).value='';$(i).type='password'});$('rsugbox').classList.add('hide');enter();msg('New vault phrase saved.')}catch(x){e.textContent='Something went wrong. Please try again.'}};
+function rcCount(){return V?V.w.filter(x=>x.t==='r').length:0}
+function rcUpdate(){const n=rcCount();$('rcstat').textContent=n?n+' of 8 recovery codes left.':'You have no recovery codes yet. Create them so you can get back in if you forget your vault phrase.';
+$('rcMake').textContent=n?'Make 8 new codes':'Create 8 recovery codes';if(!n&&!rcAuto){$('rcbox').open=true;rcAuto=true}}
+$('rcMake').onclick=async()=>{if(rcCount()&&!confirm('This replaces your current recovery codes. The old ones will stop working. Continue?'))return;
+const b=$('rcMake');b.disabled=true;b.textContent='Creating...';
+try{const codes=[];for(let i=0;i<8;i++)codes.push(newCode());const ws=[];for(const c of codes)ws.push(Object.assign({t:'r'},await wrap(normCode(c),DK)));
+V.w=V.w.filter(x=>x.t==='p').concat(ws);await save();shown=codes;$('rcgrid').replaceChildren(...codes.map(c=>{const d=document.createElement('div');d.className='rc';d.textContent=c;return d}));
+$('rcshow').classList.remove('hide');b.classList.add('hide');$('rcsaved').checked=false;$('rcDone').disabled=true}
+catch(e){msg('Could not create codes. Please try again.')}b.disabled=false;rcUpdate()};
+$('rcsaved').onchange=()=>{$('rcDone').disabled=!$('rcsaved').checked};
+$('rcCopy').onclick=async()=>{if(shown)msg(await copyText(shown.join('\n'),'Codes copied. Paste them somewhere safe.'))};
+$('rcDl').onclick=()=>{if(!shown)return;const t='Essynce Authenticator recovery codes\nEach code works once. Keep this away from your device.\n\n'+shown.join('\n')+'\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='essynce-recovery-codes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('rcDone').onclick=()=>{shown=null;$('rcgrid').replaceChildren();$('rcshow').classList.add('hide');$('rcMake').classList.remove('hide');$('rcbox').open=false;rcUpdate();msg('Recovery codes saved.')};
 async function addAcc(a){accounts.push(a);await save();render();msg('Account added.');$('addbox').open=false}
 async function fromText(t){try{await addAcc(parseUri(t))}catch(e){msg(e.message)}}
 $('pyes').onclick=async()=>{const a=pendingAcc;pendingAcc=null;showPending();if(!a)return;if(accounts.some(x=>x.secret===a.secret)){msg('Already added.');return}await addAcc(a)};
@@ -173,11 +289,11 @@ async function bkText(){if(!$('bk').value.trim().startsWith('{'))$('bk').value=a
 $('bkDl').onclick=async()=>{const t=await bkText();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='essynce-authenticator-backup.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);markBackup();msg('Backup file saved. Keep it safe.')};
 $('bkCopy').onclick=async()=>{const t=await bkText();try{await navigator.clipboard.writeText(t);markBackup();msg('Backup copied. Paste it somewhere safe.')}catch(e){msg('Copy unavailable. Select the text and copy it yourself.')}};
 $('bkNow').onclick=()=>{$('bkbox').open=true;$('exp').click();$('bkbox').scrollIntoView({behavior:'smooth'})};
-$('imp').onclick=async()=>{const p=prompt('Passphrase used for this backup:');if(!p)return;
+$('imp').onclick=async()=>{const p=prompt('Vault phrase used for this backup:');if(!p)return;
 try{const list=await open(p,$('bk').value.trim());for(const a of list)if(!accounts.some(x=>x.secret===a.secret))accounts.push(a);await save();render();msg('Backup restored.')}
-catch(e){msg('Could not restore. Check the passphrase and text.')}};
+catch(e){msg('Could not restore. Check the phrase and text.')}};
 $('lockNow').onclick=lockNow;
-function render(){const L=$('list');if(!pass)return;L.replaceChildren();remind();
+function render(){const L=$('list');if(!pass)return;L.replaceChildren();remind();rcUpdate();
 if(!accounts.length){const e=document.createElement('div');e.className='card empty';e.textContent='No accounts yet. Choose Add account below.';L.append(e);return}
 accounts.forEach((a,i)=>{const d=document.createElement('div');d.className='card';
 const n=document.createElement('div');n.className='name';n.textContent=(a.issuer?a.issuer+' - ':'')+a.name;
