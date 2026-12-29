@@ -2,15 +2,20 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9edf8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Essynce Auth">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Essynce Authenticator</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--ink:#2d465a;--mute:#4f647a;--line:#ffffffb0;--surf:rgba(255,255,255,.66);--acc:#4d698b;--v1:rgba(247,249,252,.94);--v2:rgba(233,232,249,.82);--v3:rgba(222,231,244,.5)}
-@media(prefers-color-scheme:dark){:root{--ink:#e6eef6;--mute:#a9bbcc;--line:#ffffff26;--surf:rgba(24,38,54,.66);--acc:#8fb0d6;--v1:rgba(16,26,38,.94);--v2:rgba(26,34,56,.84);--v3:rgba(20,32,46,.6)}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#e3ecf5;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
+:root{--ink:#2d465a;--mute:#4f647a;--line:#ffffffb0;--surf:rgba(255,255,255,.66);--acc:#4d698b;--warn:#b86e00;--bad:#b4443a;--v1:rgba(247,249,252,.94);--v2:rgba(233,232,249,.82);--v3:rgba(222,231,244,.5)}
+@media(prefers-color-scheme:dark){:root{--ink:#e6eef6;--mute:#a9bbcc;--line:#ffffff26;--surf:rgba(24,38,54,.66);--acc:#8fb0d6;--warn:#f0b04a;--bad:#ff8a7d;--v1:rgba(16,26,38,.94);--v2:rgba(26,34,56,.84);--v3:rgba(20,32,46,.6)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#e3ecf5;overscroll-behavior-y:contain;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--v1) 0%,var(--v2) 40%,var(--v3) 100%),url("https://images.pexels.com/photos/17839895/pexels-photo-17839895.jpeg?auto=compress&cs=tinysrgb&w=1400&q=85") center bottom/cover no-repeat,#e3ecf5}
 main{max-width:440px;margin:0 auto}
 header{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
@@ -19,16 +24,18 @@ h1{font-size:21px;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:
 header small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 14px 44px rgba(61,96,125,.14)}
 .name{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-.code{font:500 38px ui-monospace,Consolas,monospace;letter-spacing:.08em;margin:6px 0 10px;cursor:pointer;background:none;border:0;color:var(--ink);padding:0}
-.bar{height:3px;border-radius:2px;background:rgba(120,140,165,.28);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
+.code{display:block;width:100%;text-align:left;font:500 clamp(30px,10vw,40px) ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.08em;margin:6px 0 10px;cursor:pointer;background:none;border:0;color:var(--ink);padding:6px 0;min-height:52px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.code.crit{color:var(--bad)}
+.bar{height:4px;border-radius:2px;background:rgba(120,140,165,.28);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}.bar i.crit{background:var(--bad)}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--mute)}
 input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:12px;margin:5px 0}
-button{font:inherit;font-size:14px;min-height:44px;border-radius:13px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:10px 16px;cursor:pointer}
+button{font:inherit;font-size:15px;min-height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.75}
 button.p{background:var(--acc);color:#fff;border-color:transparent;width:100%;margin:6px 0}
-button.l{border:0;background:none;color:var(--mute);min-height:34px;padding:4px 8px;font-size:12px}
-summary{cursor:pointer;font-size:14px;min-height:34px}
+button.l{border:0;background:none;color:var(--mute);min-height:44px;padding:4px 10px;font-size:13px}
+summary{cursor:pointer;font-size:15px;min-height:44px;display:flex;align-items:center}
 video{width:100%;border-radius:16px;margin:8px 0;background:#000}
-.hide{display:none!important}.err{color:#b4443a;font-size:13px;min-height:18px}.note{color:var(--mute);font-size:12px;line-height:1.6}
+.hide{display:none!important}.err{color:var(--bad);font-size:13px;min-height:18px}.note{color:var(--mute);font-size:13px;line-height:1.6}
 .empty{text-align:center;color:var(--mute);font-size:14px;padding:26px 8px}
 .pname{font-size:17px;margin:8px 0 6px;overflow-wrap:anywhere}
 .credit{margin-top:22px;text-align:center;font-size:10px;color:var(--mute)}.credit a{color:inherit}
@@ -37,14 +44,19 @@ video{width:100%;border-radius:16px;margin:8px 0;background:#000}
 
 <section id="lock" class="card">
 <p id="lockmsg" class="note"></p>
-<input id="pass" type="password" placeholder="Passphrase" autocomplete="off">
-<input id="pass2" type="password" placeholder="Confirm passphrase" autocomplete="off" class="hide">
+<input id="pass" type="password" placeholder="Passphrase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<input id="pass2" type="password" placeholder="Confirm passphrase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" class="hide">
 <button id="unlock" class="p">Unlock</button>
-<div id="lockerr" class="err"></div>
+<div id="lockerr" class="err" role="alert"></div>
 <p class="note">Your keys are encrypted with your passphrase and stay only in this browser. Nothing is sent to any server.</p>
 </section>
 
 <section id="app" class="hide">
+<div id="install" class="card hide"><div class="name">Install this app</div>
+<p class="note">Add it to your home screen so it opens like any other app and your phone keeps your codes. Some phones clear a website's saved data after a week of not using it, unless the app is installed.</p>
+<button id="instBtn" class="p hide">Install app</button>
+<p id="instHow" class="note">On iPhone: tap the Share button, then Add to Home Screen. On Android: open the browser menu, then choose Install app or Add to Home screen.</p>
+<button id="instNo" class="l">Not now</button></div>
 <div id="pending" class="card hide"><div class="name">An account is ready to add</div><div id="pname" class="pname"></div>
 <p class="note">Only add this if you just started setup in Essynce Teams.</p>
 <button id="pyes" class="p">Add to authenticator</button><button id="pno">Not now</button></div>
@@ -58,26 +70,27 @@ video{width:100%;border-radius:16px;margin:8px 0;background:#000}
 <button id="stopScan" class="hide">Stop camera</button>
 <button id="pick">Choose QR image</button>
 <input id="qrfile" type="file" accept="image/*" class="hide">
+<p id="noscan" class="note hide">QR scanning is not available in this browser. Paste the setup link or enter the setup key below.</p>
 <p class="note">No QR code? Paste the setup link or enter the setup key below.</p>
-<input id="uri" placeholder="Paste setup link (otpauth://...)" autocomplete="off">
+<input id="uri" placeholder="Paste setup link (otpauth://...)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url">
 <button id="addUri" class="p">Add from setup link</button>
-<input id="mname" placeholder="Name (for manual key)" autocomplete="off">
-<input id="mkey" placeholder="Setup key" autocomplete="off">
+<input id="mname" placeholder="Name (for manual key)" autocomplete="off" autocorrect="off">
+<input id="mkey" placeholder="Setup key" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
 <button id="addManual">Add with key</button></details>
 <details class="card" id="bkbox"><summary>Backup and restore</summary>
 <button id="exp">Create encrypted backup</button>
-<textarea id="bk" rows="3" placeholder="Backup text appears here, or paste one to restore"></textarea>
+<textarea id="bk" rows="3" placeholder="Backup text appears here, or paste one to restore" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
 <button id="bkDl">Download backup file</button>
 <button id="bkCopy">Copy backup text</button>
 <button id="imp">Restore from backup</button>
 <p class="note">A backup is protected by the passphrase used when it was made. Keep the backup and the passphrase in different places.</p></details>
-<div class="row"><span id="msg"></span><button id="lockNow" class="l">Lock now</button></div>
+<div class="row"><span id="msg" role="status" aria-live="polite"></span><button id="lockNow" class="l">Lock now</button></div>
 </section>
 <p class="credit">Background photo: <a href="https://www.pexels.com/photo/17839895/" target="_blank" rel="noopener noreferrer">Pexels</a> (Pexels License)</p>
 
 <script>
-const enc=new TextEncoder(),dec=new TextDecoder(),KEY='ish-auth-vault-v1',BK='ish-auth-backup-v1';
-let pass=null,accounts=[],idle=null,stream=null,scanTimer=null,pendingAcc=null,jsqrP=null;
+const enc=new TextEncoder(),dec=new TextDecoder(),KEY='ish-auth-vault-v1',BK='ish-auth-backup-v1',INST='ish-auth-install-v1';
+let pass=null,accounts=[],idle=null,stream=null,scanTimer=null,pendingAcc=null,jsqrP=null,hiddenAt=0,installEv=null;
 const $=id=>document.getElementById(id);
 const canQR='BarcodeDetector' in window;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -93,6 +106,14 @@ const save=async()=>localStorage.setItem(KEY,await seal(pass,accounts));
 function backedCount(){try{const o=JSON.parse(localStorage.getItem(BK)||'{}');return typeof o.n==='number'?o.n:-1}catch(e){return -1}}
 function markBackup(){try{localStorage.setItem(BK,JSON.stringify({n:accounts.length,t:Date.now()}))}catch(e){}remind()}
 function remind(){$('bkremind').classList.toggle('hide',!(pass&&accounts.length&&backedCount()!==accounts.length))}
+function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function showInstall(){let gone=false;try{gone=localStorage.getItem(INST)==='1'}catch(e){}
+const on=!!pass&&!standalone()&&!gone;$('install').classList.toggle('hide',!on);$('instBtn').classList.toggle('hide',!installEv);$('instHow').classList.toggle('hide',!!installEv)}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;showInstall()});
+window.addEventListener('appinstalled',()=>{installEv=null;showInstall()});
+$('instBtn').onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;showInstall()};
+$('instNo').onclick=()=>{try{localStorage.setItem(INST,'1')}catch(e){}showInstall()};
+function keepStorage(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
 function b32(s){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits='',out=[];
 for(const c of s)bits+=A.indexOf(c).toString(2).padStart(5,'0');
 for(let i=0;i+8<=bits.length;i+=8)out.push(parseInt(bits.slice(i,i+8),2));return new Uint8Array(out);}
@@ -111,15 +132,18 @@ function showPending(){const b=$('pending');if(pendingAcc&&pass){$('pname').text
 function msg(t){$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},5000)}
 function touch(){clearTimeout(idle);idle=setTimeout(lockNow,300000)}
 ['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>{if(pass)touch()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now()}else{if(pass&&hiddenAt&&Date.now()-hiddenAt>60000)lockNow();else if(pass)tick();hiddenAt=0}});
+window.addEventListener('pageshow',()=>{if(pass)tick()});
 function stopScan(){clearInterval(scanTimer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$('cam');v.srcObject=null;v.classList.add('hide');$('stopScan').classList.add('hide')}
-function lockNow(){stopScan();pendingAcc=null;pass=null;accounts=[];$('app').classList.add('hide');$('pending').classList.add('hide');$('bkremind').classList.add('hide');$('lock').classList.remove('hide');['pass','pass2','bk'].forEach(i=>$(i).value='');$('list').replaceChildren();init();}
+function lockNow(){stopScan();pendingAcc=null;pass=null;accounts=[];$('app').classList.add('hide');$('pending').classList.add('hide');$('bkremind').classList.add('hide');$('install').classList.add('hide');$('lock').classList.remove('hide');['pass','pass2','bk'].forEach(i=>$(i).value='');$('list').replaceChildren();init();}
 function init(){const has=!!localStorage.getItem(KEY);$('pass2').classList.toggle('hide',has);
 $('lockmsg').textContent=(has?'Enter your passphrase to unlock.':'Create a passphrase of at least 16 characters to protect your codes. If you forget it, it cannot be recovered.')+(pendingAcc?' An account from Essynce Teams is waiting to be added.':'');
-$('unlock').textContent=has?'Unlock':'Create vault';}
+$('unlock').textContent=has?'Unlock':'Create vault';
+if(!canQR){$('scan').classList.add('hide');$('pick').classList.add('hide');$('noscan').classList.remove('hide')}}
 $('unlock').onclick=async()=>{$('lockerr').textContent='';const p=$('pass').value;if(!p)return;const v=localStorage.getItem(KEY);
 try{if(v){accounts=await open(p,v)}else{if(p.length<16){$('lockerr').textContent='Use at least 16 characters.';return}
 if(p!==$('pass2').value){$('lockerr').textContent='Passphrases do not match.';return}accounts=[];}
-pass=p;if(!v)await save();$('lock').classList.add('hide');$('app').classList.remove('hide');touch();render();showPending();}
+pass=p;if(!v)await save();keepStorage();$('lock').classList.add('hide');$('app').classList.remove('hide');touch();render();showPending();showInstall();}
 catch(e){$('lockerr').textContent='Wrong passphrase.'}};
 ['pass','pass2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()}));
 async function addAcc(a){accounts.push(a);await save();render();msg('Account added.');$('addbox').open=false}
@@ -131,7 +155,7 @@ function loadJsQR(){if(window.jsQR)return Promise.resolve();if(!jsqrP)jsqrP=new 
 async function makeReader(){if(canQR){const d=new BarcodeDetector({formats:['qr_code']});return async src=>{const r=await d.detect(src);return r.length?r[0].rawValue:null}}
 await loadJsQR();const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
 return async src=>{const w=src.videoWidth||src.width,h=src.videoHeight||src.height;if(!w||!h)return null;const k=Math.min(1,1280/Math.max(w,h)),cw=Math.round(w*k),ch=Math.round(h*k);c.width=cw;c.height=ch;x.drawImage(src,0,0,cw,ch);const id=x.getImageData(0,0,cw,ch);const r=jsQR(id.data,cw,ch);return r?r.data:null}}
-$('scan').onclick=async()=>{let rd;try{rd=await makeReader()}catch(e){msg('QR reader unavailable here. Paste the setup link or key instead.');return}
+$('scan').onclick=async()=>{let rd;try{rd=await makeReader()}catch(e){msg('QR scanning is not available here. Paste the setup link or enter the setup key.');return}
 try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('cam');v.srcObject=stream;v.classList.remove('hide');$('stopScan').classList.remove('hide');await v.play();
 let busy=false;
 scanTimer=setInterval(async()=>{if(busy)return;busy=true;try{const t=await rd(v);if(t&&t.startsWith('otpauth://')){stopScan();await fromText(t)}}catch(e){}busy=false},350)}
@@ -139,7 +163,7 @@ catch(e){stopScan();msg('Camera unavailable. Allow camera access, or paste the s
 $('stopScan').onclick=stopScan;
 $('pick').onclick=()=>$('qrfile').click();
 $('qrfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-let rd;try{rd=await makeReader()}catch(err){msg('QR reader unavailable here. Paste the setup link or key instead.');return}
+let rd;try{rd=await makeReader()}catch(err){msg('QR scanning is not available here. Paste the setup link or enter the setup key.');return}
 try{const bmp=await createImageBitmap(f);const t=await rd(bmp);if(!t){msg('No QR code found in that image.');return}await fromText(t)}
 catch(err){msg('Could not read that image.')}};
 $('addManual').onclick=async()=>{const s=$('mkey').value;if(b32(s).length<10){msg('That key looks too short.');return}
@@ -157,7 +181,7 @@ function render(){const L=$('list');if(!pass)return;L.replaceChildren();remind()
 if(!accounts.length){const e=document.createElement('div');e.className='card empty';e.textContent='No accounts yet. Choose Add account below.';L.append(e);return}
 accounts.forEach((a,i)=>{const d=document.createElement('div');d.className='card';
 const n=document.createElement('div');n.className='name';n.textContent=(a.issuer?a.issuer+' - ':'')+a.name;
-const c=document.createElement('button');c.className='code';c.id='c'+i;c.title='Tap to copy';
+const c=document.createElement('button');c.className='code';c.id='c'+i;c.title='Tap to copy';c.setAttribute('aria-label','Sign-in code. Tap to copy.');
 c.onclick=async()=>{try{await navigator.clipboard.writeText(c.textContent.replace(/\s/g,''));msg('Code copied.')}catch(e){}};
 const b=document.createElement('div');b.className='bar';const bi=document.createElement('i');bi.id='b'+i;b.append(bi);
 const r=document.createElement('div');r.className='row';const s=document.createElement('span');s.textContent='Tap code to copy';
@@ -167,7 +191,7 @@ r.append(s,x);d.append(n,c,b,r);L.append(d);});tick();}
 async function tick(){if(!pass)return;const now=Date.now();
 for(const [i,a] of accounts.entries()){const c=$('c'+i),b=$('b'+i);if(!c)continue;
 try{const s=await totp(a,now);c.textContent=s.slice(0,s.length/2)+' '+s.slice(s.length/2)}catch(e){c.textContent='error'}
-const p=(a.period||30)*1000;b.style.width=(100-(now%p)/p*100)+'%';}}
+const p=(a.period||30)*1000;const left=p-(now%p);b.style.width=(100-(now%p)/p*100)+'%';const crit=left<=5000;c.classList.toggle('crit',crit);b.classList.toggle('crit',crit);}}
 setInterval(tick,1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 init();

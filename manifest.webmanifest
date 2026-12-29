@@ -1,10 +1,14 @@
 {
+ "id": "./",
  "name": "Essynce Authenticator",
  "short_name": "Essynce Auth",
  "description": "Secure sign-in codes for your Essynce account",
+ "lang": "en",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "orientation": "portrait",
+ "categories": ["security", "utilities"],
  "background_color": "#e9edf8",
  "theme_color": "#e9edf8",
  "icons": [
