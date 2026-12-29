@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e9edf8">
-<title>Essynce Teams Authenticator</title>
+<title>Essynce Authenticator</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -33,7 +33,7 @@ video{width:100%;border-radius:16px;margin:8px 0;background:#000}
 .pname{font-size:17px;margin:8px 0 6px;overflow-wrap:anywhere}
 .credit{margin-top:22px;text-align:center;font-size:10px;color:var(--mute)}.credit a{color:inherit}
 </style></head><body><main>
-<header><div class="mark">E</div><div><h1>Essynce Teams Authenticator</h1><small>Secure sign-in codes for your Teams account</small></div></header>
+<header><div class="mark">E</div><div><h1>Essynce Authenticator</h1><small>Secure sign-in codes for your Essynce account</small></div></header>
 
 <section id="lock" class="card">
 <p id="lockmsg" class="note"></p>
@@ -114,10 +114,10 @@ function touch(){clearTimeout(idle);idle=setTimeout(lockNow,300000)}
 function stopScan(){clearInterval(scanTimer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$('cam');v.srcObject=null;v.classList.add('hide');$('stopScan').classList.add('hide')}
 function lockNow(){stopScan();pendingAcc=null;pass=null;accounts=[];$('app').classList.add('hide');$('pending').classList.add('hide');$('bkremind').classList.add('hide');$('lock').classList.remove('hide');['pass','pass2','bk'].forEach(i=>$(i).value='');$('list').replaceChildren();init();}
 function init(){const has=!!localStorage.getItem(KEY);$('pass2').classList.toggle('hide',has);
-$('lockmsg').textContent=(has?'Enter your passphrase to unlock.':'Create a passphrase to protect your codes. If you forget it, it cannot be recovered.')+(pendingAcc?' An account from Essynce Teams is waiting to be added.':'');
+$('lockmsg').textContent=(has?'Enter your passphrase to unlock.':'Create a passphrase of at least 16 characters to protect your codes. If you forget it, it cannot be recovered.')+(pendingAcc?' An account from Essynce Teams is waiting to be added.':'');
 $('unlock').textContent=has?'Unlock':'Create vault';}
 $('unlock').onclick=async()=>{$('lockerr').textContent='';const p=$('pass').value;if(!p)return;const v=localStorage.getItem(KEY);
-try{if(v){accounts=await open(p,v)}else{if(p.length<8){$('lockerr').textContent='Use at least 8 characters.';return}
+try{if(v){accounts=await open(p,v)}else{if(p.length<16){$('lockerr').textContent='Use at least 16 characters.';return}
 if(p!==$('pass2').value){$('lockerr').textContent='Passphrases do not match.';return}accounts=[];}
 pass=p;if(!v)await save();$('lock').classList.add('hide');$('app').classList.remove('hide');touch();render();showPending();}
 catch(e){$('lockerr').textContent='Wrong passphrase.'}};
@@ -146,7 +146,7 @@ $('addManual').onclick=async()=>{const s=$('mkey').value;if(b32(s).length<10){ms
 await addAcc({name:$('mname').value||'Account',secret:s,issuer:'',digits:6,period:30,algorithm:'SHA1'});$('mkey').value='';$('mname').value='';};
 $('exp').onclick=async()=>{$('bk').value=await seal(pass,accounts);msg('Backup created. Download or copy it to keep it safe.')};
 async function bkText(){if(!$('bk').value.trim().startsWith('{'))$('bk').value=await seal(pass,accounts);return $('bk').value}
-$('bkDl').onclick=async()=>{const t=await bkText();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='essynce-teams-authenticator-backup.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);markBackup();msg('Backup file saved. Keep it safe.')};
+$('bkDl').onclick=async()=>{const t=await bkText();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='essynce-authenticator-backup.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);markBackup();msg('Backup file saved. Keep it safe.')};
 $('bkCopy').onclick=async()=>{const t=await bkText();try{await navigator.clipboard.writeText(t);markBackup();msg('Backup copied. Paste it somewhere safe.')}catch(e){msg('Copy unavailable. Select the text and copy it yourself.')}};
 $('bkNow').onclick=()=>{$('bkbox').open=true;$('exp').click();$('bkbox').scrollIntoView({behavior:'smooth'})};
 $('imp').onclick=async()=>{const p=prompt('Passphrase used for this backup:');if(!p)return;
